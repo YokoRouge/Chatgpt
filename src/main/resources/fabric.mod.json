@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "minecraftmod",
+  "version": "${version}",
+  "name": "TRIGUN STAMPEDE Mod",
+  "description": "Adds TRIGUN STAMPEDE inspired relic items like Vash's Revolver, Plant Core, and Angel Arm Relic.",
+  "authors": ["Codex"],
+  "contact": {},
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.minecraftmod.ExampleMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
