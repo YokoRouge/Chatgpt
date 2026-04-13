@@ -1,0 +1,267 @@
+:root {
+  --bg: #f7f7ff;
+  --ink: #1b1b2f;
+  --accent: #7f5af0;
+  --accent-dark: #5a35cf;
+  --card: #ffffff;
+  --line: #dedaf6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: linear-gradient(180deg, #f8f4ff 0%, var(--bg) 30%);
+  color: var(--ink);
+}
+
+.topbar {
+  text-align: center;
+  padding: 1.75rem 1rem 0.75rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+}
+
+.tagline {
+  margin: 0.4rem 0 0;
+  color: #4c4676;
+}
+
+.layout {
+  width: min(1080px, 96vw);
+  margin: 1rem auto 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 0.8fr;
+  grid-template-areas:
+    'composer feed sidebar'
+    'deviantart deviantart deviantart';
+  gap: 1rem;
+  align-items: start;
+}
+
+.composer {
+  grid-area: composer;
+}
+
+.feed-wrapper {
+  grid-area: feed;
+}
+
+.sidebar {
+  grid-area: sidebar;
+}
+
+.deviantart-panel {
+  grid-area: deviantart;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 6px 16px rgba(75, 58, 157, 0.07);
+}
+
+.composer label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 0.75rem;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  margin-top: 0.3rem;
+  border: 1px solid #c9c2f3;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.composer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dare-box {
+  border: 1px dashed #b8adee;
+  border-radius: 12px;
+  padding: 0.75rem;
+  margin: 0.4rem 0 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  background: #f6f1ff;
+}
+
+.dare-box p {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: #4c4676;
+}
+
+#random-dare-btn {
+  flex-shrink: 0;
+}
+
+.deviantart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.deviantart-header h2 {
+  margin: 0;
+}
+
+.deviantart-note {
+  margin: 0.5rem 0 1rem;
+  color: #4c4676;
+  font-size: 0.92rem;
+}
+
+.deviantart-feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.8rem;
+}
+
+.art-card {
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #d8d1f8;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.art-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(75, 58, 157, 0.12);
+}
+
+.art-thumb {
+  height: 108px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.art-meta {
+  padding: 0.65rem 0.7rem 0.75rem;
+}
+
+.art-meta h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.art-meta p {
+  margin: 0.35rem 0 0;
+  font-size: 0.83rem;
+  color: #5c547f;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+.feed-wrapper h2,
+.sidebar h2,
+.composer h2 {
+  margin-top: 0;
+}
+
+.feed {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.post-content {
+  margin: 0.6rem 0 0.85rem;
+  white-space: pre-wrap;
+}
+
+.post-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.like-btn {
+  background: #ffebf9;
+  color: #7f1a57;
+}
+
+.like-btn:hover {
+  background: #ffd8f3;
+}
+
+.reply-btn {
+  background: #ece9ff;
+  color: #3d2ca0;
+}
+
+.sidebar ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.sidebar li {
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'composer'
+      'feed'
+      'sidebar'
+      'deviantart';
+  }
+
+  .deviantart-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

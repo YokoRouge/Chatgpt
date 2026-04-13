@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WedgieWire</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>WedgieWire</h1>
+      <p class="tagline">A playful community for wedgie fans.</p>
+    </header>
+
+    <main class="layout">
+      <section class="card composer">
+        <h2>Create a Post</h2>
+        <form id="post-form">
+          <label>
+            Handle
+            <input id="author" type="text" maxlength="32" placeholder="@wedgiewizard" required />
+          </label>
+          <label>
+            What happened?
+            <textarea id="content" maxlength="280" placeholder="Share your funniest wedgie moment..." required></textarea>
+          </label>
+          <div class="dare-box" aria-live="polite">
+            <div>
+              <strong>Need an idea?</strong>
+              <p id="dare-text">Tap for a random wedgie dare challenge.</p>
+            </div>
+            <button id="random-dare-btn" type="button">🎲 Random Dare</button>
+          </div>
+          <div class="composer-footer">
+            <small><span id="char-count">0</span>/280</small>
+            <button type="submit">Post</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="feed-wrapper">
+        <h2>Community Feed</h2>
+        <div id="feed" class="feed"></div>
+      </section>
+
+      <aside class="card sidebar">
+        <h2>Trending Tags</h2>
+        <ul id="tags"></ul>
+      </aside>
+
+      <section class="card deviantart-panel">
+        <div class="deviantart-header">
+          <h2>DeviantArt Wedgie Art Display</h2>
+          <button id="refresh-art-btn" type="button">🔀 Shuffle Spotlight</button>
+        </div>
+        <p class="deviantart-note">
+          Fan art picks inspired by DeviantArt tags. Tap a card to open the full piece on DeviantArt.
+        </p>
+        <div id="deviantart-feed" class="deviantart-feed"></div>
+      </section>
+    </main>
+
+    <template id="post-template">
+      <article class="card post">
+        <div class="post-header">
+          <strong class="post-author"></strong>
+          <time class="post-time"></time>
+        </div>
+        <p class="post-content"></p>
+        <div class="post-actions">
+          <button class="like-btn" type="button">💛 <span>0</span></button>
+          <button class="reply-btn" type="button">Reply</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
